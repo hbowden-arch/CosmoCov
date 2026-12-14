@@ -7,6 +7,8 @@ The non-Gaussian (NG) covariances (including connected NG and super-sample covar
 
 [-> Papers to Cite](#papers-to-cite)
 
+> **This fork adds `fastcov`**: precompute the non-Gaussian terms once per cosmology, then get full 3x2pt covariances for new survey areas or n(z) in seconds. See [fastcov/README.md](fastcov/README.md) for build, cluster and run instructions.
+
 For more details, see [CosmoCov_Notes.pdf](CosmoCov_Notes.pdf).
 
 ## Quick Guide

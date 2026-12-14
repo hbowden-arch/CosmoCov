@@ -1,0 +1,7 @@
+covs/cov
+covs/cov_flat_fft
+covs/cov_response
+covs/cov_ng_tables
+covs/cov_fastcov_inputs
+__pycache__/
+*.pyc
