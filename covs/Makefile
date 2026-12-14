@@ -11,6 +11,11 @@ covs:
 	make cov_fft
 	make cov_curved
 
+# fastcov: fast covariances for many survey areas / n(z) (see ../fastcov/README.md)
+fastcov:
+	gcc -o cov_ng_tables compute_ng_tables.c $(cfftlog) $(opt_home)
+	gcc -o cov_fastcov_inputs compute_fastcov_inputs.c $(cfftlog) $(opt_home)
+
 cov_fft:
 	gcc -o cov_flat_fft compute_covariances_real_flat_fft.c $(cfastcov) $(opt_home)
 
@@ -34,3 +39,7 @@ nersc_cov_fft:
 
 nersc_cov_curved:
 	gcc -o cov compute_covariances_real.c $(cfftlog) $(opt_nersc)
+
+nersc_fastcov:
+	gcc -o cov_ng_tables compute_ng_tables.c $(cfftlog) $(opt_nersc)
+	gcc -o cov_fastcov_inputs compute_fastcov_inputs.c $(cfftlog) $(opt_nersc)

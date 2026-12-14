@@ -100,7 +100,7 @@ void set_angular_binning(double *thetamin, double *dtheta){
 
 void init_source_sample(char *multihisto_file, int Ntomo)
 {
-  sprintf(redshift.shear_REDSHIFT_FILE,"%s",multihisto_file);
+  if (multihisto_file != redshift.shear_REDSHIFT_FILE) {snprintf(redshift.shear_REDSHIFT_FILE,sizeof(redshift.shear_REDSHIFT_FILE),"%s",multihisto_file);}
   redshift.shear_photoz=4;
   tomo.shear_Nbin = Ntomo;
   tomo.shear_Npowerspectra = tomo.shear_Nbin*(tomo.shear_Nbin+1)/2;
@@ -144,7 +144,7 @@ void init_ggl_tomo(){
 
 void init_lens_sample(char *multihisto_file, int Ntomo)
 {
-  sprintf(redshift.clustering_REDSHIFT_FILE,"%s",multihisto_file);
+  if (multihisto_file != redshift.clustering_REDSHIFT_FILE) {snprintf(redshift.clustering_REDSHIFT_FILE,sizeof(redshift.clustering_REDSHIFT_FILE),"%s",multihisto_file);}
   redshift.clustering_photoz=4;
   tomo.clustering_Nbin = Ntomo;
   if(covparams.full_tomo){
